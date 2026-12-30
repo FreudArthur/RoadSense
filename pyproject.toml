@@ -10,12 +10,23 @@ requires-python = ">=3.12"
 dependencies = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
-    "mpmath>=1.4.1",
+    "mpmath>=1.3.0",
     "numpy>=2.5.3",
     "opencv-python>=5.0.0.93",
     "pandas>=3.0.6",
+    "torch>=2.14.1",
+    "torchvision>=0.29.2",
     "transformers>=5.18.0",
 ]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [project.scripts]
 roadsense = "roadsense:main"
