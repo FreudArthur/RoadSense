@@ -12,7 +12,7 @@
 
 **Do road segmentation models trained on European streets work on West African roads? And when they fail, is it because the road *looks* different, or because it does not fit their *definition* of a road?**
 
-RoadSense is a small road segmentation dataset filmed in Cotonou and Abomey-Calavi (Benin), and a first study of how Cityscapes-trained models behave on it: asphalt, pavers, sand-covered pavers and unpaved sandy roads.
+RoadSense is a small road segmentation dataset filmed in Abomey-Calavi (Benin), and a first study of how Cityscapes-trained models behave on it: asphalt, pavers, sand-covered pavers and unpaved sandy roads.
 
 ### V2: a good score can hide a dangerous defect (December 2026)
 
@@ -89,7 +89,7 @@ Asphalt, dry vs rain (road IoU in %, SegFormer-B0):
 
 ### V1: data
 
-- 18 phone videos filmed in September and October 2026 in Cotonou and Abomey-Calavi, from a motorbike (often as a passenger) and on foot. Frames extracted at 1 per second, blurry and near-duplicate frames removed.
+- 18 phone videos filmed in September and October 2026 in Abomey-Calavi, from a motorbike (often as a passenger) and on foot. Frames extracted at 1 per second, blurry and near-duplicate frames removed.
 - 235 frames selected: **63 test** (one took back), **59 train**, **112 to pre-annotate**. Test frames come from videos or time blocks never used for training, to avoid near-duplicate leakage.
 - Annotated by hand in CVAT with a single `road` label: any flat, continuous surface a motorbike or car can drive on, whatever the material. Full rules in [ANNOTATION_GUIDE.md](ANNOTATION_GUIDE.md).
 - Each frame is tagged with its surface type, lighting and weather ([data/index.csv](data/index.csv)).
@@ -135,6 +135,7 @@ v2/
   phase1/                    shape or texture?
   phase2/                    effect of the input size, and where the errors go
   obstacles/                 boxes pasted on the road
+  roadsense_obstacles.ipynb  first obstacle test, on one image
   phase4/                    the correction (notebook to run on Kaggle, results)
   tools/                     import of CVAT annotations
 ```
@@ -155,7 +156,7 @@ Code under the MIT licence. The licence does not cover the images, which are not
 
 **Les modèles de segmentation de route entraînés sur des rues européennes fonctionnent-ils sur les routes d'Afrique de l'Ouest ? Et quand ils échouent, est-ce parce que la route *a l'air* différente, ou parce qu'elle ne correspond pas à leur *définition* d'une route ?**
 
-RoadSense est un petit dataset de segmentation de route filmé à Cotonou et Abomey-Calavi (Bénin), accompagné d'une première étude du comportement des modèles entraînés sur Cityscapes : goudron, pavés, pavés recouverts de sable et pistes en terre sableuse.
+RoadSense est un petit dataset de segmentation de route filmé à Abomey-Calavi (Bénin), accompagné d'une première étude du comportement des modèles entraînés sur Cityscapes : goudron, pavés, pavés recouverts de sable et pistes en terre sableuse.
 
 ### V2 : une bonne note peut cacher un défaut dangereux (décembre 2026)
 
@@ -232,7 +233,7 @@ Goudron, sec vs pluie (IoU route en %, SegFormer-B0) :
 
 ### V1 : données
 
-- 18 vidéos filmées au téléphone en septembre et octobre 2026 à Cotonou et Abomey-Calavi, depuis une moto (souvent en passager) et à pied. Images extraites à 1 par seconde, images floues et quasi doublons retirés.
+- 18 vidéos filmées au téléphone en septembre et octobre 2026 à Abomey-Calavi, depuis une moto (souvent en passager) et à pied. Images extraites à 1 par seconde, images floues et quasi doublons retirés.
 - 235 images sélectionnées : **63 de test**(une retirée), **59 d'entraînement**, **112 à pré-annoter**. Les images de test viennent de vidéos ou de passages jamais utilisés pour l'entraînement, pour éviter les fuites entre images presque identiques.
 - Annotation manuelle dans CVAT avec un seul label `road` : toute surface plane et continue sur laquelle une moto ou une voiture peut rouler, quel que soit le matériau. Règles complètes dans [ANNOTATION_GUIDE.md](ANNOTATION_GUIDE.md) (en anglais).
 - Chaque image est taguée avec son type de surface, l'éclairage et la météo ([data/index.csv](data/index.csv)).
@@ -278,6 +279,7 @@ v2/
   phase1/                    forme ou texture ?
   phase2/                    effet de la taille d'entrée, et où vont les erreurs
   obstacles/                 boîtes collées sur la route
+  roadsense_obstacles.ipynb  premier essai d'obstacles, sur une image
   phase4/                    la correction (notebook pour Kaggle, résultats)
   tools/                     import des annotations CVAT
 ```
