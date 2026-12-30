@@ -222,15 +222,34 @@ id,split,file,mask,source_file,video,time_s,surface,lighting,weather,note,exclud
 0221,preannotate,preannotate/images/0221.jpg,,20261003_125153_f000580.jpg,20261003_125153.mp4,20.0,pavers,day,dry,passenger_view; low_angle; occluded,0,,asphalt
 0222,preannotate,preannotate/images/0222.jpg,,20261003_125153_f000725.jpg,20261003_125153.mp4,25.0,pavers,day,dry,passenger_view; low_angle; occluded,0,,asphalt
 0223,preannotate,preannotate/images/0223.jpg,,20261003_125153_f001189.jpg,20261003_125153.mp4,41.0,pavers,day,dry,passenger_view; low_angle; occluded,0,,asphalt
-0224,preannotate,preannotate/images/0224.jpg,,20261003_125153_f001508.jpg,20261003_125153.mp4,52.0,asphalt,day,dry,passenger_view; low_angle,0,,asphalt
-0225,preannotate,preannotate/images/0225.jpg,,20261003_125153_f001711.jpg,20261003_125153.mp4,59.0,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0226,preannotate,preannotate/images/0226.jpg,,20261003_125153_f001827.jpg,20261003_125153.mp4,63.0,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0227,preannotate,preannotate/images/0227.jpg,,20261003_125153_f002088.jpg,20261003_125153.mp4,72.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0228,preannotate,preannotate/images/0228.jpg,,20261003_125153_f002204.jpg,20261003_125153.mp4,76.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0229,preannotate,preannotate/images/0229.jpg,,20261003_125153_f002407.jpg,20261003_125153.mp4,83.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0230,preannotate,preannotate/images/0230.jpg,,20261003_125153_f002523.jpg,20261003_125153.mp4,87.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0231,preannotate,preannotate/images/0231.jpg,,20261003_125153_f002784.jpg,20261003_125153.mp4,96.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,,asphalt
-0232,preannotate,preannotate/images/0232.jpg,,20261003_130339_f000210.jpg,20261003_130339.mp4,7.0,asphalt,day,dry,on_foot; low_angle; gravel_shoulder,0,,asphalt
-0233,preannotate,preannotate/images/0233.jpg,,20261003_130339_f000330.jpg,20261003_130339.mp4,11.0,asphalt,day,dry,on_foot; low_angle; gravel_shoulder,0,,asphalt
-0234,preannotate,preannotate/images/0234.jpg,,20261003_130339_f001410.jpg,20261003_130339.mp4,47.0,asphalt,day,dry,on_foot; gravel_shoulder,0,,asphalt
-0235,preannotate,preannotate/images/0235.jpg,,20261003_130339_f001530.jpg,20261003_130339.mp4,51.0,asphalt,day,dry,on_foot; gravel_shoulder,0,,asphalt
+0224,train,train/images/0224.jpg,train/masks/0224.png,20261003_125153_f001508.jpg,20261003_125153.mp4,52.0,pavers,day,dry,passenger_view; low_angle,0,0.868,asphalt
+0225,train,train/images/0225.jpg,train/masks/0225.png,20261003_125153_f001711.jpg,20261003_125153.mp4,59.0,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.649,asphalt
+0226,train,train/images/0226.jpg,train/masks/0226.png,20261003_125153_f001827.jpg,20261003_125153.mp4,63.0,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.512,asphalt
+0227,train,train/images/0227.jpg,train/masks/0227.png,20261003_125153_f002088.jpg,20261003_125153.mp4,72.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.871,asphalt
+0228,train,train/images/0228.jpg,train/masks/0228.png,20261003_125153_f002204.jpg,20261003_125153.mp4,76.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.811,asphalt
+0229,train,train/images/0229.jpg,train/masks/0229.png,20261003_125153_f002407.jpg,20261003_125153.mp4,83.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.795,asphalt
+0230,train,train/images/0230.jpg,train/masks/0230.png,20261003_125153_f002523.jpg,20261003_125153.mp4,87.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.61,asphalt
+0231,train,train/images/0231.jpg,train/masks/0231.png,20261003_125153_f002784.jpg,20261003_125153.mp4,96.1,asphalt,day,dry,passenger_view; low_angle; occluded; shadows,0,0.725,asphalt
+0232,train,train/images/0232.jpg,train/masks/0232.png,20261003_130339_f000210.jpg,20261003_130339.mp4,7.0,asphalt,day,dry,on_foot; low_angle; gravel_shoulder,0,0.271,asphalt
+0233,train,train/images/0233.jpg,train/masks/0233.png,20261003_130339_f000330.jpg,20261003_130339.mp4,11.0,asphalt,day,dry,on_foot; low_angle; gravel_shoulder,0,0.686,asphalt
+0234,train,train/images/0234.jpg,train/masks/0234.png,20261003_130339_f001410.jpg,20261003_130339.mp4,47.0,asphalt,day,dry,on_foot; gravel_shoulder,0,0.283,asphalt
+0235,train,train/images/0235.jpg,train/masks/0235.png,20261003_130339_f001530.jpg,20261003_130339.mp4,51.0,asphalt,day,dry,on_foot; gravel_shoulder,0,0.39,asphalt
+0236,train,train/images/0236.jpg,train/masks/0236.png,20261125_182701_f000120.jpg,20261125_182701.mp4,4.0,unpaved,dusk_night,dry,,0,0.835,sable
+0237,train,train/images/0237.jpg,train/masks/0237.png,20261125_182701_f000240.jpg,20261125_182701.mp4,8.0,unpaved,dusk_night,dry,,0,0.779,sable
+0238,train,train/images/0238.jpg,train/masks/0238.png,20261125_182701_f000390.jpg,20261125_182701.mp4,13.0,unpaved,dusk_night,dry,,0,0.697,sable
+0239,train,train/images/0239.jpg,train/masks/0239.png,20261125_182701_f000570.jpg,20261125_182701.mp4,19.1,unpaved,dusk_night,dry,,0,0.554,sable
+0240,train,train/images/0240.jpg,train/masks/0240.png,20261125_182701_f000690.jpg,20261125_182701.mp4,23.1,unpaved,dusk_night,dry,,0,0.727,sable
+0241,train,train/images/0241.jpg,train/masks/0241.png,20261125_182701_f000930.jpg,20261125_182701.mp4,31.1,unpaved,dusk_night,dry,,0,0.606,sable
+0242,train,train/images/0242.jpg,train/masks/0242.png,20261125_182701_f001050.jpg,20261125_182701.mp4,35.1,unpaved,dusk_night,dry,,0,0.699,sable
+0243,train,train/images/0243.jpg,train/masks/0243.png,20261125_182701_f001410.jpg,20261125_182701.mp4,47.1,unpaved,dusk_night,dry,,0,0.667,sable
+0244,train,train/images/0244.jpg,train/masks/0244.png,20261125_182701_f001650.jpg,20261125_182701.mp4,55.2,unpaved,dusk_night,dry,,0,0.623,sable
+0245,train,train/images/0245.jpg,train/masks/0245.png,20261125_182701_f001740.jpg,20261125_182701.mp4,58.2,unpaved,dusk_night,dry,,0,0.649,sable
+0246,train,train/images/0246.jpg,train/masks/0246.png,20261125_182701_f001830.jpg,20261125_182701.mp4,61.2,unpaved,dusk_night,dry,,0,0.366,sable
+0247,train,train/images/0247.jpg,train/masks/0247.png,20261125_182701_f001950.jpg,20261125_182701.mp4,65.2,unpaved,dusk_night,dry,,0,0.615,sable
+0248,test_open_area,test_open_area/images/0248.jpg,test_open_area/masks/0248.png,20261219_165631_f000000.jpg,20261219_165631.mp4,0.0,unpaved,day,dry,open_area; ambiguous_boundary,0,0.79,sable
+0249,test_open_area,test_open_area/images/0249.jpg,test_open_area/masks/0249.png,20261219_165631_f000090.jpg,20261219_165631.mp4,3.0,unpaved,day,dry,open_area; ambiguous_boundary,0,0.718,sable
+0250,test_open_area,test_open_area/images/0250.jpg,test_open_area/masks/0250.png,20261219_165631_f000210.jpg,20261219_165631.mp4,7.1,unpaved,day,dry,open_area; ambiguous_boundary,0,0.711,sable
+0251,test_open_area,test_open_area/images/0251.jpg,test_open_area/masks/0251.png,20261219_165631_f000270.jpg,20261219_165631.mp4,9.1,unpaved,day,dry,open_area; ambiguous_boundary,0,0.684,sable
+0252,test_open_area,test_open_area/images/0252.jpg,test_open_area/masks/0252.png,20261219_165631_f000390.jpg,20261219_165631.mp4,13.2,unpaved,day,dry,open_area; ambiguous_boundary,0,0.958,sable
+0253,test_open_area,test_open_area/images/0253.jpg,test_open_area/masks/0253.png,20261219_165631_f000480.jpg,20261219_165631.mp4,16.3,unpaved,day,dry,open_area; ambiguous_boundary,0,0.743,sable
+0254,test_open_area,test_open_area/images/0254.jpg,test_open_area/masks/0254.png,20261219_165631_f000600.jpg,20261219_165631.mp4,20.3,unpaved,day,dry,open_area; ambiguous_boundary,0,0.749,sable

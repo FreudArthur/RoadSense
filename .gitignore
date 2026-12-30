@@ -1,5 +1,22 @@
+# Private images and videos (faces and licence plates are not anonymised)
 dataset/
 frames/
 annotation*/
-*.mp4
+asphalt/
+sable/
 potholes/
+*.mp4
+v2/**/pictures/
+v2/**/previews/
+v2/*.png
+v2/*.jpg
+v2/roadsense_obstacles.ipynb
+
+# Models, trials and generated files
+*.pt
+*.zip
+outputs/
+old/
+v2/**/results_test/
+__pycache__/
+.venv/
