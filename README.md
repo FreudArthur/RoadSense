@@ -33,6 +33,20 @@ V1 asked whether European models work here. V2 asks **why they fail and how to c
 - **Real objects** are 16 cut-out photos (crate, barrel, wheel, chair, goat, chicken, dog, plastic bag), used only for the test. Authors and licences: [real_objects_credits.csv](v2/phase4/real_objects_credits.csv).
 - **Decoys** are pieces of road pasted on the road. They must stay road: this checks that the model does not simply detect the pasting.
 
+**The same test on three models.** We repeated the experiment with a larger SegFormer and with DeepLabV3+, a convolutional model. The three models have the same defect, and pasted pieces reduce it for all of them ([executed notebook](v2/phase4/roadsense_adapt_models_run1.ipynb)).
+
+| Model | IoU zero-shot | IoU `plain` | IoU `paste` | Missed zero-shot (%) | Missed `plain` (%) | Missed `paste` (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| SegFormer-B0 | 0.890 | 0.911 | 0.905 | 55.4 | 34.9 [33.6, 36.4] | **6.4 [5.6, 6.8]** |
+| SegFormer-B2 | 0.899 | 0.925 | 0.926 | 63.9 | 32.6 [28.2, 35.8] | **1.7 [1.2, 2.3]** |
+| DeepLabV3+ (ResNet-50) | 0.846 | 0.892 | 0.868 | 57.0 | 50.9 [45.7, 55.5] | **7.4 [5.6, 10.5]** |
+
+*Missed* = real objects, same protocol as above. This is a new run, so the B0 values differ slightly from the first table. The correction is not free for every model:
+
+- DeepLabV3+ loses 0.024 of road IoU from `plain` to `paste`, and keeps fewer decoys (94.4 % to 88.6 %).
+- On the largest plain boxes (20 % of the image height), B2 misses more with `paste` than with `plain` (26.9 % against 5.8 %). We do not know why yet.
+- B2 misses fewer real objects than B0, but their road IoU ranges overlap: we cannot say that B2 is better on the road itself.
+
 **Other findings**
 
 - **Input size matters.** Zero-shot, the best overall size is 768 x 432 (B0 0.890, B2 0.899), against 0.863 and 0.880 at 1536 x 864.
@@ -43,7 +57,7 @@ V1 asked whether European models work here. V2 asks **why they fail and how to c
 
 - The objects are real but *pasted*, without shadow or matching light. Photos of real obstacles are still needed.
 - Very small objects remain hard: 68 % of the boxes with a height of 4 % of the image are still missed with `paste`.
-- One region, one model for the correction (SegFormer-B0), 63 test images, no comparison with other methods. This is not a safety validation for driving.
+- One city, 63 test images, a learning rate that was not tuned for each model, no comparison with other methods. This is not a safety validation for driving.
 
 **Related work.** Pasting objects is not new: [Lis et al.](https://arxiv.org/abs/2012.13633) train a separate obstacle detector, and [PEBAL](https://arxiv.org/abs/2111.12264) retrains the end of the segmentation model. Here the pieces come only from the local photos, without any external dataset.
 
@@ -177,6 +191,20 @@ La V1 demandait si les modèles européens marchent ici. La V2 demande **pourquo
 - Les **vrais objets** sont 16 photos découpées (caisse, tonneau, roue, chaise, chèvre, poule, chien, sac plastique), utilisées seulement pour le test. Auteurs et licences : [real_objects_credits.csv](v2/phase4/real_objects_credits.csv).
 - Les **leurres** sont des morceaux de route collés sur la route. Ils doivent rester « route » : on vérifie ainsi que le modèle ne repère pas simplement le collage.
 
+**Le même test sur trois modèles.** Nous avons répété l'expérience avec un SegFormer plus gros et avec DeepLabV3+, un modèle à convolutions. Les trois modèles ont le même défaut, et les morceaux collés le réduisent pour chacun ([notebook exécuté](v2/phase4/roadsense_adapt_models_run1.ipynb)).
+
+| Modèle | IoU zero-shot | IoU `plain` | IoU `paste` | Ratés zero-shot (%) | Ratés `plain` (%) | Ratés `paste` (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| SegFormer-B0 | 0.890 | 0.911 | 0.905 | 55.4 | 34.9 [33.6, 36.4] | **6.4 [5.6, 6.8]** |
+| SegFormer-B2 | 0.899 | 0.925 | 0.926 | 63.9 | 32.6 [28.2, 35.8] | **1.7 [1.2, 2.3]** |
+| DeepLabV3+ (ResNet-50) | 0.846 | 0.892 | 0.868 | 57.0 | 50.9 [45.7, 55.5] | **7.4 [5.6, 10.5]** |
+
+*Ratés* = vrais objets, même protocole que plus haut. C'est un nouveau lancement : les valeurs de B0 diffèrent donc un peu du premier tableau. La correction a parfois un prix :
+
+- DeepLabV3+ perd 0.024 d'IoU route entre `plain` et `paste`, et garde moins de leurres (94.4 % à 88.6 %).
+- Sur les plus grandes boîtes unies (20 % de la hauteur de l'image), B2 en rate plus avec `paste` qu'avec `plain` (26.9 % contre 5.8 %). Nous ne savons pas encore pourquoi.
+- B2 rate moins de vrais objets que B0, mais leurs intervalles d'IoU route se chevauchent : on ne peut pas dire que B2 est meilleur sur la route elle-même.
+
 **Autres résultats**
 
 - **La taille d'entrée compte.** Sans entraînement local, la meilleure taille globale est 768 x 432 (B0 0.890, B2 0.899), contre 0.863 et 0.880 en 1536 x 864.
@@ -187,7 +215,7 @@ La V1 demandait si les modèles européens marchent ici. La V2 demande **pourquo
 
 - Les objets sont vrais mais *collés*, sans ombre ni lumière accordée. Il faut encore des photos de vrais obstacles.
 - Les très petits objets restent difficiles : 68 % des boîtes de 4 % de la hauteur de l'image sont encore ratées avec `paste`.
-- Une seule région, un seul modèle corrigé (SegFormer-B0), 63 images de test, pas de comparaison avec d'autres méthodes. Ce n'est pas une validation de sécurité pour la conduite.
+- Une seule ville, 63 images de test, un taux d'apprentissage non réglé pour chaque modèle, pas de comparaison avec d'autres méthodes. Ce n'est pas une validation de sécurité pour la conduite.
 
 **Travaux proches.** Coller des objets n'est pas nouveau : [Lis et al.](https://arxiv.org/abs/2012.13633) entraînent un détecteur d'obstacles séparé, et [PEBAL](https://arxiv.org/abs/2111.12264) réentraîne la fin du modèle de segmentation. Ici, les morceaux viennent seulement des photos locales, sans dataset externe.
 
